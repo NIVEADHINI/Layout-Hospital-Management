@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Custom Navbar</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Verdana, sans-serif;
+    }
+
+    .navbar {
+      background-color: #dee5e7; /* Light blue */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 10px 20px;
+      flex-wrap: wrap;
+    }
+
+    .navbar-menu {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin: 0;
+      padding: 0;
+    }
+
+    .navbar-menu li {
+      display: flex;
+      align-items: center;
+    }
+
+    .navbar-menu li a {
+      text-decoration: none;
+      color: black;
+      font-weight: bold;
+      padding: 8px 12px;
+      transition: all 0.3s ease;
+    }
+
+    .navbar-menu li a:hover,
+    .navbar-menu li a:focus,
+    .navbar-menu li a:active {
+      color: rgb(196, 61, 8);
+      text-decoration: underline;
+    }
+
+    .navbar-logo img {
+      height: 55px;
+    }
+
+    @media (max-width: 768px) {
+      .navbar {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .navbar-menu {
+        flex-direction: column;
+        gap: 10px;
+      }
+    }
+    .footer {
+  background-color: #bdb8b8; /* Light grey */
+  color: black;
+  display: flex;
+  justify-content: space-between;
+  padding: 20px;
+  flex-wrap: wrap;
+  font-family: Verdana, sans-serif;
+}
+
+.footer-column {
+  flex: 1;
+  min-width: 250px;
+  margin: 10px;
+}
+
+.footer-column h3 {
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.footer-column p {
+  margin: 5px 0;
+}
+
+.closed {
+  color: rgb(10, 9, 9);
+}
+
+hr {
+  border: none;
+  border-top: 1px solid grey;
+  margin: 10px 0;
+}
+
+.social-icons {
+  display: flex;
+  gap: 15px;
+  font-size: 30px;
+}
+
+/* Responsive layout */
+@media (max-width: 768px) {
+  .footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .footer-column {
+    width: 100%;
+  }
+
+  .social-icons {
+    justify-content: flex-start;
+  }
+}
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <ul class="navbar-menu">
+      <li><a href="home.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="time.html">Timeline</a></li>
+      <li class="navbar-logo">
+        <a href="home.html"><img src="logo.png" alt="Logo" /></a>
+      </li>
+      <li><a href="test.html">Testimonials</a></li>
+      <li><a href="book.html">Booking</a></li>
+      <li><a href="contact.html">Contacts</a></li>
+    </ul>
+  </nav>
+
+</body>
+<footer class="footer">
+  <div class="footer-column">
+    <h3>Opening Hours</h3>
+    <p class="closed">Sunday: Closed</p>
+    <hr />
+    <p>Monday, Tuesday–Friday &nbsp;&nbsp; 8:30 AM – 3:30 PM</p>
+    <hr />
+    <p>Saturday &nbsp;&nbsp; 1:30 AM – 5:30 PM</p>
+  </div>
+
+  <div class="footer-column">
+    <h3>Our Clinic</h3>
+    <p>hello@company.co</p>
+    <p>123 Digital Art Street</p>
+    <p>San Diego, CA 92123</p>
+  </div>
+
+  <div class="footer-column">
+    <h3>Socials</h3>
+    <div class="social-icons">
+      <span>📘</span>
+      <span>🐦</span>
+      <span>📸</span>
+      <span>▶️</span>
+    </div>
+  </div>
+</footer>
+</html>

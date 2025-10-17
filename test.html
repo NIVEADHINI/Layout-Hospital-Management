@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Custom Navbar</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Verdana, sans-serif;
+    }
+
+    .navbar {
+      background-color: #dee5e7; /* Light blue */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 10px 20px;
+      flex-wrap: wrap;
+    }
+
+    .navbar-menu {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin: 0;
+      padding: 0;
+    }
+
+    .navbar-menu li {
+      display: flex;
+      align-items: center;
+    }
+
+    .navbar-menu li a {
+      text-decoration: none;
+      color: black;
+      font-weight: bold;
+      padding: 8px 12px;
+      transition: all 0.3s ease;
+    }
+
+    .navbar-menu li a:hover,
+    .navbar-menu li a:focus,
+    .navbar-menu li a:active {
+      color: rgb(196, 61, 8);
+      text-decoration: underline;
+    }
+
+    .navbar-logo img {
+      height: 55px;
+    }
+
+    @media (max-width: 768px) {
+      .navbar {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .navbar-menu {
+        flex-direction: column;
+        gap: 10px;
+      }
+    }
+    .footer {
+  background-color: #bdb8b8; /* Light grey */
+  color: black;
+  display: flex;
+  justify-content: space-between;
+  padding: 20px;
+  flex-wrap: wrap;
+  font-family: Verdana, sans-serif;
+}
+
+.footer-column {
+  flex: 1;
+  min-width: 250px;
+  margin: 10px;
+}
+
+.footer-column h3 {
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.footer-column p {
+  margin: 5px 0;
+}
+
+.closed {
+  color: rgb(10, 9, 9);
+}
+
+hr {
+  border: none;
+  border-top: 1px solid grey;
+  margin: 10px 0;
+}
+
+.social-icons {
+  display: flex;
+  gap: 15px;
+  font-size: 30px;
+}
+
+/* Responsive layout */
+@media (max-width: 768px) {
+  .footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .footer-column {
+    width: 100%;
+  }
+
+  .social-icons {
+    justify-content: flex-start;
+  }
+}
+.patients-section {
+  padding: 40px 20px;
+  text-align: center;
+  font-family: Verdana, sans-serif;
+  background-color: #f4f4f4;
+}
+
+.section-title {
+  font-size: 28px;
+  font-weight: bold;
+  color: black;
+  margin-bottom: 30px;
+}
+
+.carousel-container {
+  position: relative;
+  max-width: 900px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.carousel {
+  display: flex;
+  overflow: hidden;
+  width: 100%;
+}
+
+.card {
+  min-width: 100%;
+  box-sizing: border-box;
+  padding: 30px;
+  background-color: white;
+  color: black;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  transition: all 0.5s ease;
+  display: none;
+}
+
+.card.active {
+  display: block;
+  background-color: #222;
+  color: white;
+}
+
+.stars {
+  font-size: 20px;
+  color: gold;
+  margin-bottom: 10px;
+  text-align: left;
+}
+
+.highlight {
+  color: skyblue;
+  font-weight: bold;
+  text-align: left;
+}
+
+.card p {
+  text-align: left;
+  margin: 15px 0;
+  line-height: 1.6;
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.profile img {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.profile span {
+  font-weight: bold;
+}
+
+/* Navigation buttons */
+.nav-btn {
+  background-color: transparent;
+  border: none;
+  font-size: 30px;
+  color: #007bff;
+  cursor: pointer;
+  padding: 10px;
+  transition: color 0.3s ease;
+}
+
+.nav-btn:hover {
+  color: #0056b3;
+}
+
+/* Responsive */
+@media screen and (max-width: 768px) {
+  .card {
+    padding: 20px;
+  }
+
+  .highlight {
+    font-size: 18px;
+  }
+
+  .profile img {
+    width: 40px;
+    height: 40px;
+  }
+
+  .nav-btn {
+    font-size: 24px;
+  }
+}
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <ul class="navbar-menu">
+      <li><a href="home.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="time.html">Timeline</a></li>
+      <li class="navbar-logo">
+        <a href="home.html"><img src="logo.png" alt="Logo" /></a>
+      </li>
+      <li><a href="test.html">Testimonials</a></li>
+      <li><a href="book.html">Booking</a></li>
+      <li><a href="contact.html">Contacts</a></li>
+    </ul>
+  </nav>
+
+<section class="patients-section">
+  <h2 class="section-title">Our Patients</h2>
+  <div class="carousel-container">
+    <button class="nav-btn" id="prevBtn">&#10094;</button>
+
+    <div class="carousel">
+      <div class="card active">
+        <div class="stars">★★★★★</div>
+        <h3 class="highlight">Great Service!</h3>
+        <p>"I had an excellent experience at [Hospital Name]. The management team was highly organized, ensuring smooth processes from admission to discharge. The staff was courteous, and the facilities were clean and well-maintained. I truly appreciate the effort put into patient care and comfort. Thank you for making my visit stress-free!"</p>
+        <div class="profile">
+          <img src="cus1.jpg" alt="Rosey" />
+          <span>Rosey Almost Discovery</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="stars">★★★★★</div>
+        <h3 class="highlight">Docotor Care Everybody!</h3>
+        <p>"My overall experience at [Hospital Name] was satisfactory, but there are areas for improvement. While the medical staff was professional and attentive, the waiting time for appointments was longer than expected. Additionally, clearer communication regarding billing procedures would enhance the patient experience."</p>
+        <div class="profile">
+          <img src="cus2.jpg" alt="Benny" />
+          <span>Benny Walker Recovered</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="stars">★★★★★</div>
+        <h3 class="highlight">Best Advices!</h3>
+        <p>"Media Care has a dedicated team and excellent facilities. However, I believe the management could focus more on reducing wait times and streamlining the discharge process. Despite this, the care provided by the doctors and nurses was exceptional. Thank you for your hard work!"</p>
+        <div class="profile">
+          <img src="cus3.jpg" alt="Benny" />
+          <span>Benny Walker Recovered</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="stars">★★★★★</div>
+        <h3 class="highlight">Best Health Care!</h3>
+        <p>"My overall experience at [Hospital Name] was satisfactory, but there are areas for improvement. While the medical staff was professional and attentive, the waiting time for appointments was longer than expected. Additionally, clearer communication regarding billing procedures would enhance the patient experience."</p>
+        <div class="profile">
+          <img src="cus4.jpg" alt="Marie" />
+          <span>Marie Patient</span>
+        </div>
+      </div>
+    </div>
+
+    <button class="nav-btn" id="nextBtn">&#10095;</button>
+  </div>
+</section>
+
+<script>
+  const cards = document.querySelectorAll('.card');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  let current = 0;
+
+  function showCard(index) {
+    cards.forEach((card, i) => {
+      card.classList.remove('active');
+      if (i === index) card.classList.add('active');
+    });
+  }
+
+  prevBtn.addEventListener('click', () => {
+    current = (current - 1 + cards.length) % cards.length;
+    showCard(current);
+  });
+
+  nextBtn.addEventListener('click', () => {
+    current = (current + 1) % cards.length;
+    showCard(current);
+  });
+
+  // Auto-run every 5 seconds
+  setInterval(() => {
+    current = (current + 1) % cards.length;
+    showCard(current);
+  }, 5000);
+</script>
+
+</body>
+<footer class="footer">
+  <div class="footer-column">
+    <h3>Opening Hours</h3>
+    <p class="closed">Sunday: Closed</p>
+    <hr />
+    <p>Monday, Tuesday–Friday &nbsp;&nbsp; 8:30 AM – 3:30 PM</p>
+    <hr />
+    <p>Saturday &nbsp;&nbsp; 1:30 AM – 5:30 PM</p>
+  </div>
+
+  <div class="footer-column">
+    <h3>Our Clinic</h3>
+    <p>hello@company.co</p>
+    <p>123 Digital Art Street</p>
+    <p>San Diego, CA 92123</p>
+  </div>
+
+  <div class="footer-column">
+    <h3>Socials</h3>
+    <div class="social-icons">
+      <span>📘</span>
+      <span>🐦</span>
+      <span>📸</span>
+      <span>▶️</span>
+    </div>
+  </div>
+</footer>
+</html>

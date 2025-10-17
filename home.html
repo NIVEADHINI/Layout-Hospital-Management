@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Custom Navbar</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Verdana, sans-serif;
+    }
+
+    .navbar {
+      background-color: #dee5e7; /* Light blue */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 10px 20px;
+      flex-wrap: wrap;
+    }
+
+    .navbar-menu {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin: 0;
+      padding: 0;
+    }
+
+    .navbar-menu li {
+      display: flex;
+      align-items: center;
+    }
+
+    .navbar-menu li a {
+      text-decoration: none;
+      color: black;
+      font-weight: bold;
+      padding: 8px 12px;
+      transition: all 0.3s ease;
+    }
+
+    .navbar-menu li a:hover,
+    .navbar-menu li a:focus,
+    .navbar-menu li a:active {
+      color: rgb(196, 61, 8);
+      text-decoration: underline;
+    }
+
+    .navbar-logo img {
+      height: 55px;
+    }
+
+    @media (max-width: 768px) {
+      .navbar {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .navbar-menu {
+        flex-direction: column;
+        gap: 10px;
+      }
+    }
+    .footer {
+  background-color: #bdb8b8; /* Light grey */
+  color: black;
+  display: flex;
+  justify-content: space-between;
+  padding: 20px;
+  flex-wrap: wrap;
+  font-family: Verdana, sans-serif;
+}
+
+.footer-column {
+  flex: 1;
+  min-width: 250px;
+  margin: 10px;
+}
+
+.footer-column h3 {
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.footer-column p {
+  margin: 5px 0;
+}
+
+.closed {
+  color: rgb(10, 9, 9);
+}
+
+hr {
+  border: none;
+  border-top: 1px solid grey;
+  margin: 10px 0;
+}
+
+.social-icons {
+  display: flex;
+  gap: 15px;
+  font-size: 30px;
+}
+
+/* Responsive layout */
+@media (max-width: 768px) {
+  .footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .footer-column {
+    width: 100%;
+  }
+
+  .social-icons {
+    justify-content: flex-start;
+  }
+}
+.banner-slider {
+  position: relative;
+  width: 100%;
+  height: 600px;
+  overflow: hidden;
+}
+
+.slide {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  transition: opacity 1s ease-in-out;
+  opacity: 0;
+}
+
+.slide.active {
+  opacity: 1;
+  z-index: 1;
+}
+
+.overlay {
+  position: absolute;
+  bottom: 30px;
+  right: 30px;
+  max-width: 500px;
+  background-color: rgba(255, 255, 255, 0.8);
+  padding: 20px;
+  border-radius: 8px;
+}
+
+.overlay h2 {
+  margin: 0;
+  font-size: 30px;
+  font-weight: bold;
+}
+
+.overlay .black {
+  color: black;
+  font-weight: bold;
+}
+
+.overlay .blue {
+  color: rgb(6, 28, 126);
+  font-weight: bold;
+}
+
+.overlay p {
+  color: black;
+  margin: 10px 0;
+  font-size: 20px;
+}
+
+.cta {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-top: 10px;
+}
+
+.learn-btn {
+  background-color: white;
+  color: blue;
+  padding: 8px 16px;
+  border: 2px solid blue;
+  text-decoration: none;
+  font-weight: bold;
+  border-radius: 4px;
+}
+
+.phone {
+  font-size: 19px;
+  color: black;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .overlay {
+    bottom: 10px;
+    right: 10px;
+    max-width: 90%;
+    padding: 15px;
+  }
+
+  .overlay h2 {
+    font-size: 22px;
+  }
+
+  .overlay p {
+    font-size: 13px;
+  }
+
+  .cta {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+.dr-carson-section {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 40px 20px;
+  font-family: Verdana, sans-serif;
+}
+
+.dr-content {
+  flex: 1;
+  min-width: 280px;
+  max-width: 700px;
+}
+
+.dr-content h2 {
+  font-size: 34px;
+  font-weight: bold;
+  color: black;
+  margin-bottom: 15px;
+}
+
+.dr-content p {
+  font-size: 25px;
+  color: black;
+  margin-bottom: 15px;
+}
+
+.experience-circle {
+  flex: 0 0 350px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 40px;
+}
+
+.circle-content {
+  background-color: white;
+  box-shadow: 0 0 15px rgba(128, 128, 128, 0.5); /* grey shadow */
+  border-radius: 50%;
+  width: 320px;
+  height: 320px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.years {
+  font-size: 60px;
+  color: blue;
+  font-weight: bold;
+  line-height: 1;
+}
+
+.label {
+  font-size: 35px;
+  color: black;
+  font-weight: bold;
+}
+
+.subtext {
+  font-size: 28px;
+  color: black;
+  margin-top: 5px;
+}
+
+.image-row {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 40px;
+  flex-wrap: wrap;
+}
+
+.curved-img {
+  width: 45%;
+  max-width: 500px;
+  border-radius: 20px;
+  object-fit: cover;
+}
+
+/* Responsive layout */
+@media (max-width: 768px) {
+  .dr-carson-section {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .experience-circle {
+    margin-top: 30px;
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .circle-content {
+    width: 180px;
+    height: 180px;
+  }
+
+  .years {
+    font-size: 50px;
+  }
+
+  .label {
+    font-size: 18px;
+  }
+
+  .subtext {
+    font-size: 13px;
+  }
+
+  .image-row {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .curved-img {
+    width: 90%;
+  }
+}
+.timeline {
+  position: relative;
+  max-width: 1200px;
+  margin: auto;
+  padding: 40px 20px;
+  font-family: 'Inria Sans', sans-serif;
+  background-color: #f4f4f4;
+}
+
+.timeline::after {
+  content: '';
+  position: absolute;
+  width: 4px;
+  background-color: #ccc;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  margin-left: -2px;
+}
+
+.title {
+  text-align: center;
+  color: black;
+  font-weight: bold;
+  margin-bottom: 40px;
+}
+
+.container {
+  padding: 20px 40px;
+  position: relative;
+  width: 50%;
+  box-sizing: border-box;
+}
+
+.left {
+  left: 0;
+}
+
+.right {
+  left: 50%;
+}
+
+.content {
+  background-color: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+}
+
+.content h3 {
+  background-color: black;
+  color: white;
+  padding: 10px;
+  margin: 0;
+  border-radius: 5px 5px 0 0;
+}
+
+.content p {
+  font-size: 20px;
+  margin-top: 10px;
+  color: black;
+  line-height: 1.5;
+}
+
+.circle {
+  position: absolute;
+  top: 20px;
+  width: 30px;
+  height: 30px;
+  background-color: white;
+  border: 3px solid #007bff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #007bff;
+  font-size: 16px;
+  z-index: 2;
+}
+
+.date {
+  position: absolute;
+  top: 60px;
+  font-size: 19px;
+  color: #333;
+  white-space: nowrap;
+}
+
+.left .circle {
+  right: -15px;
+}
+
+.left .date {
+  right: -200px;
+}
+
+.right .circle {
+  left: -15px;
+}
+
+.right .date {
+  left: -200px;
+}
+
+/* Responsive */
+@media screen and (max-width: 768px) {
+  .timeline::after {
+    left: 30px;
+  }
+
+  .container {
+    width: 100%;
+    padding-left: 70px;
+    padding-right: 25px;
+  }
+
+  .left, .right {
+    left: 0;
+  }
+
+  .circle {
+    left: 0 !important;
+    right: auto !important;
+  }
+
+  .date {
+    left: 40px !important;
+    right: auto !important;
+    top: 60px;
+  }
+}
+.patients-section {
+  padding: 40px 20px;
+  text-align: center;
+  font-family: Verdana, sans-serif;
+  background-color: #f4f4f4;
+}
+
+.section-title {
+  font-size: 28px;
+  font-weight: bold;
+  color: black;
+  margin-bottom: 30px;
+}
+
+.carousel-container {
+  position: relative;
+  max-width: 900px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.carousel {
+  display: flex;
+  overflow: hidden;
+  width: 100%;
+}
+
+.card {
+  min-width: 100%;
+  box-sizing: border-box;
+  padding: 30px;
+  background-color: white;
+  color: black;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  transition: all 0.5s ease;
+  display: none;
+}
+
+.card.active {
+  display: block;
+  background-color: #222;
+  color: white;
+}
+
+.stars {
+  font-size: 20px;
+  color: gold;
+  margin-bottom: 10px;
+  text-align: left;
+}
+
+.highlight {
+  color: skyblue;
+  font-weight: bold;
+  text-align: left;
+}
+
+.card p {
+  text-align: left;
+  margin: 15px 0;
+  line-height: 1.6;
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.profile img {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.profile span {
+  font-weight: bold;
+}
+
+/* Navigation buttons */
+.nav-btn {
+  background-color: transparent;
+  border: none;
+  font-size: 30px;
+  color: #007bff;
+  cursor: pointer;
+  padding: 10px;
+  transition: color 0.3s ease;
+}
+
+.nav-btn:hover {
+  color: #0056b3;
+}
+
+/* Responsive */
+@media screen and (max-width: 768px) {
+  .card {
+    padding: 20px;
+  }
+
+  .highlight {
+    font-size: 18px;
+  }
+
+  .profile img {
+    width: 40px;
+    height: 40px;
+  }
+
+  .nav-btn {
+    font-size: 24px;
+  }
+}
+.appointment-section {
+  padding: 40px 20px;
+  text-align: center;
+  font-family: Verdana, sans-serif;
+  background-color: #f4f4f4;
+}
+
+.section-title {
+  font-size: 28px;
+  font-weight: bold;
+  color: black;
+  margin-bottom: 30px;
+}
+
+.appointment-form {
+  max-width: 700px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.row {
+  display: flex;
+  gap: 20px;
+}
+
+input, textarea {
+  flex: 1;
+  padding: 12px;
+  font-size: 14px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background-color: white;
+  color: black;
+}
+
+textarea {
+  resize: vertical;
+  height: 100px;
+}
+
+.book-btn {
+  background-color: black;
+  color: white;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+  margin: auto;
+  width: fit-content;
+}
+
+.book-btn:hover {
+  background-color: #333;
+}
+
+/* Popup styles */
+.popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.5);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.popup-card {
+  background-color: #d3d3d3;
+  color: black;
+  padding: 30px;
+  border-radius: 10px;
+  text-align: center;
+  max-width: 400px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.popup-card h3 {
+  margin-bottom: 10px;
+}
+
+.close-btn {
+  margin-top: 20px;
+  padding: 10px 20px;
+  background-color: black;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.close-btn:hover {
+  background-color: #333;
+}
+
+/* Responsive */
+@media screen and (max-width: 768px) {
+  .row {
+    flex-direction: column;
+  }
+
+  input, textarea {
+    font-size: 16px;
+  }
+
+  .book-btn {
+    font-size: 18px;
+  }
+}
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <ul class="navbar-menu">
+      <li><a href="home.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="time.html">Timeline</a></li>
+      <li class="navbar-logo">
+        <a href="home.html"><img src="logo.png" alt="Logo" /></a>
+      </li>
+      <li><a href="test.html">Testimonials</a></li>
+      <li><a href="book.html">Booking</a></li>
+      <li><a href="contact.html">Contacts</a></li>
+    </ul>
+  </nav>
+
+<section class="banner-slider">
+  <div class="slide active" style="background-image: url('ban1.jpg')">
+    <div class="overlay">
+      <h2><span class="black">Better</span> <span class="blue">Lives</span></h2>
+      <p>Medic Care is Bootstrap 5 Template provided by Template Mo website. Credits go to FreePik and RawPixel for images used in this template.</p>
+      <div class="cta">
+        <a href="#" class="learn-btn">Learn More</a>
+        <span class="phone">📞 101-020-0340</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide" style="background-image: url('ban2.jpg')">
+    <div class="overlay">
+      <h2><span class="black">Better</span> <span class="blue">Healths</span></h2>
+      <p>Medic Care is Bootstrap 5 Template provided by Template Mo website. Credits go to FreePik and RawPixel for images used in this template.</p>
+      <div class="cta">
+        <a href="#" class="learn-btn">Learn More</a>
+        <span class="phone">📞 101-020-0340</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide" style="background-image: url('ban3.jpg')">
+    <div class="overlay">
+      <h2><span class="black">Better</span> <span class="blue">Days</span></h2>
+      <p>Medic Care is Bootstrap 5 Template provided by Template Mo website. Credits go to FreePik and RawPixel for images used in this template.</p>
+      <div class="cta">
+        <a href="#" class="learn-btn">Learn More</a>
+        <span class="phone">📞 101-020-0340</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="dr-carson-section">
+  <div class="dr-content">
+    <h2>Meet Dr. Carson</h2>
+    <p>
+      Protect yourself and others by wearing masks and washing hands frequently. Outdoor is safer than indoor for gatherings or holding events. People who get sick with Coronavirus disease (COVID-19) will experience mild to moderate symptoms and recover without special treatments.
+    </p>
+    <p>
+      You can feel free to use this CSS Template for your medical profession or health care related websites. You can support us a little via Paypal if this template is good and useful for your work.
+    </p>
+  </div>
+
+  <div class="experience-circle">
+    <div class="circle-content">
+      <span class="years">12</span>
+      <span class="label">Years</span>
+      <div class="subtext">of Experiences</div>
+    </div>
+  </div>
+
+  <div class="image-row">
+    <img src="ab1.png" alt="Medical Image 1" class="curved-img" />
+    <img src="ab2.png" alt="Medical Image 2" class="curved-img" />
+  </div>
+</section>
+
+<section class="timeline">
+  <h2 class="title">Our Timeline</h2>
+<br>
+  <!-- Entry 1 -->
+  <div class="container left">
+    <div class="content">
+      <h3>Get the Vaccine</h3>
+      <p>A vaccine is a medical preparation given to provide immunity from a disease. Vaccines use a variety of different substances ranging from dead microorganisms to genetically engineered antigens to defend the body against potentially harmful microorganisms.</p>
+    </div>
+    <div class="circle">✔</div>
+    <div class="date">2021-07-31 Saturday</div>
+  </div>
+
+  <!-- Entry 2 -->
+  <div class="container right">
+    <div class="circle">📖</div>
+    <div class="date">2021-07-15 Thursday</div>
+    <div class="content">
+      <h3>Consulting your health</h3>
+      <p>You are fully permitted to use this template for your commercial or personal website. You are not permitted to redistribute the template ZIP file for download purposes on any other Free CSS collections website.</p>
+    </div>
+  </div>
+
+  <!-- Entry 3 -->
+  <div class="container left">
+    <div class="content">
+      <h3>Certified Nurses</h3>
+      <p>Nurses validate specialized knowledge, skills and experience through certification and promote continued competence through certification renewal. Patients and families, employers and nurses all benefit from certification.</p>
+    </div>
+    <div class="circle">✔</div>
+    <div class="date">2021-06-28 Monday</div>
+  </div>
+
+  <!-- Entry 4 -->
+  <div class="container right">
+    <div class="circle">🌐</div>
+    <div class="date">2021-05-30 Sunday</div>
+    <div class="content">
+      <h3>Covid-19 Hospitals</h3>
+      <p>COVID-19 hospital is a general name given to clinical institutions that provide medical treatment to Coronavirus Disease 2019 (COVID-19) infected patients. According to the WHO's COVID-19 regulations, it is critical to distribute COVID-19 patients to different medical institutions based on their severity and resource availability.</p>
+    </div>
+  </div>
+
+  <!-- Entry 5 -->
+  <div class="container left">
+    <div class="content">
+      <h3>Freelance Nursing</h3>
+      <p>If you need a working contact form that submits email to your inbox, please visit our contact page for more information.</p>
+    </div>
+    <div class="circle">✔</div>
+    <div class="date">2021-06-18 Tuesday</div>
+  </div>
+</section>
+
+<section class="patients-section">
+  <h2 class="section-title">Our Patients</h2>
+  <div class="carousel-container">
+    <button class="nav-btn" id="prevBtn">&#10094;</button>
+
+    <div class="carousel">
+      <div class="card active">
+        <div class="stars">★★★★★</div>
+        <h3 class="highlight">Great Service!</h3>
+        <p>"I had an excellent experience at [Hospital Name]. The management team was highly organized, ensuring smooth processes from admission to discharge. The staff was courteous, and the facilities were clean and well-maintained. I truly appreciate the effort put into patient care and comfort. Thank you for making my visit stress-free!"</p>
+        <div class="profile">
+          <img src="cus1.jpg" alt="Rosey" />
+          <span>Rosey Almost Discovery</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="stars">★★★★★</div>
+        <h3 class="highlight">Doctor Care Everybody</h3>
+        <p>"My overall experience at [Hospital Name] was satisfactory, but there are areas for improvement. While the medical staff was professional and attentive, the waiting time for appointments was longer than expected. Additionally, clearer communication regarding billing procedures would enhance the patient experience."</p>
+        <div class="profile">
+          <img src="cus2.jpg" alt="Benny" />
+          <span>Benny Walker Recovered</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="stars">★★★★★</div>
+        <h3 class="highlight">Best Advices</h3>
+        <p>"Media Care has a dedicated team and excellent facilities. However, I believe the management could focus more on reducing wait times and streamlining the discharge process. Despite this, the care provided by the doctors and nurses was exceptional. Thank you for your hard work!"</p>
+        <div class="profile">
+          <img src="cus3.jpg" alt="Benny" />
+          <span>Benny Walker Recovered</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="stars">★★★★★</div>
+        <h3 class="highlight">Best Health Care!</h3>
+        <p>"My overall experience at [Hospital Name] was satisfactory, but there are areas for improvement. While the medical staff was professional and attentive, the waiting time for appointments was longer than expected. Additionally, clearer communication regarding billing procedures would enhance the patient experience."</p>
+        <div class="profile">
+          <img src="cus4.jpg" alt="Marie" />
+          <span>Marie Patient</span>
+        </div>
+      </div>
+    </div>
+
+    <button class="nav-btn" id="nextBtn">&#10095;</button>
+  </div>
+</section>
+
+<section class="appointment-section">
+  <h2 class="section-title">Book an Appointment</h2>
+
+  <form class="appointment-form" id="appointmentForm">
+    <div class="row">
+      <input type="text" placeholder="Full Name" required />
+      <input type="email" placeholder="Email Address" required />
+    </div>
+    <div class="row">
+      <input type="tel" placeholder="Phone: 123-456-7890" required />
+      <input type="text" placeholder="dd-mm-yyyy" required />
+    </div>
+    <textarea placeholder="Additional Message"></textarea>
+    <button type="submit" class="book-btn">Book Now</button>
+  </form>
+
+  <div class="popup" id="popup">
+    <div class="popup-card">
+      <h3>Thank you for your Booking</h3>
+      <p>We will arrive soon</p>
+      <button class="close-btn" id="closePopup">Close</button>
+    </div>
+  </div>
+</section>
+
+<script>
+  const form = document.getElementById('appointmentForm');
+  const popup = document.getElementById('popup');
+  const closeBtn = document.getElementById('closePopup');
+
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    popup.style.display = 'flex';
+  });
+
+  closeBtn.addEventListener('click', function() {
+    popup.style.display = 'none';
+    form.reset();
+  });
+</script>
+
+
+<script>
+  let slides = document.querySelectorAll('.slide');
+  let current = 0;
+
+  function showSlide(index) {
+    slides.forEach((slide, i) => {
+      slide.classList.remove('active');
+      if (i === index) slide.classList.add('active');
+    });
+  }
+
+  setInterval(() => {
+    current = (current + 1) % slides.length;
+    showSlide(current);
+  }, 4000); // 4 seconds per slide
+</script>
+
+<script>
+  const cards = document.querySelectorAll('.card');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  let current1 = 0;
+
+  function showCard(index) {
+    cards.forEach((card, i) => {
+      card.classList.remove('active');
+      if (i === index) card.classList.add('active');
+    });
+  }
+
+  prevBtn.addEventListener('click', () => {
+    current1 = (current1 - 1 + cards.length) % cards.length;
+    showCard(current1);
+  });
+
+  nextBtn.addEventListener('click', () => {
+    current = (current1 + 1) % cards.length;
+    showCard(current1);
+  });
+
+  // Auto-run every 5 seconds
+  setInterval(() => {
+    current1 = (current1 + 1) % cards.length;
+    showCard(current1);
+  }, 5000);
+</script>
+
+</body>
+<footer class="footer">
+  <div class="footer-column">
+    <h3>Opening Hours</h3>
+    <p class="closed">Sunday: Closed</p>
+    <hr />
+    <p>Monday, Tuesday–Friday &nbsp;&nbsp; 8:30 AM – 3:30 PM</p>
+    <hr />
+    <p>Saturday &nbsp;&nbsp; 1:30 AM – 5:30 PM</p>
+  </div>
+
+  <div class="footer-column">
+    <h3>Our Clinic</h3>
+    <p>hello@company.co</p>
+    <p>123 Digital Art Street</p>
+    <p>San Diego, CA 92123</p>
+  </div>
+
+  <div class="footer-column">
+    <h3>Socials</h3>
+    <div class="social-icons">
+      <span>📘</span>
+      <span>🐦</span>
+      <span>📸</span>
+      <span>▶️</span>
+    </div>
+  </div>
+</footer>
+</html>
